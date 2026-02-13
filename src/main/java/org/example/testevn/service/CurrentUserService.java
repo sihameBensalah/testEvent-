@@ -25,7 +25,7 @@ public class CurrentUserService {
             throw new RuntimeException("No authenticated user");
         }
 
-        String email = authentication.getName(); // username = email
+        String email = authentication.getName();
 
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found in database"));

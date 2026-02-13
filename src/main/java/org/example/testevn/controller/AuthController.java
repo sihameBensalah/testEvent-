@@ -1,6 +1,7 @@
 package org.example.testevn.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.example.testevn.dtos.LoginRequest;
 import org.example.testevn.dtos.RegisterRequest;
 import org.example.testevn.service.AuthService;
@@ -21,19 +22,30 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest req) {
-        String msg = authService.register(req);
-        return ResponseEntity.ok(Map.of("message", msg));
+        return ResponseEntity.ok(Map.of("message", authService.register(req)));
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequest req, HttpServletRequest request) {
-        String msg = authService.login(req, request);
-        return ResponseEntity.ok(Map.of("message", msg));
+    public ResponseEntity<?> login(@RequestBody LoginRequest req,
+                                   HttpServletRequest request,
+                                   HttpServletResponse response) {
+        return ResponseEntity.ok(Map.of("message", authService.login(req, request, response)));
     }
 
     @PostMapping("/logout")
     public ResponseEntity<?> logout(HttpServletRequest request) {
-        String msg = authService.logout(request);
-        return ResponseEntity.ok(Map.of("message", msg));
+        return ResponseEntity.ok(Map.of("message", authService.logout(request)));
     }
+
+
+    @GetMapping("/me")
+    public ResponseEntity<?> me() {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        return ResponseEntity.ok(Map.of(
+                "authenticated", auth != null && auth.isAuthenticated(),
+                "principal", auth != null ? String.valueOf(auth.getPrincipal()) : null,
+                "authorities", auth != null ? auth.getAuthorities().toString() : null
+        ));
+    }
+
 }

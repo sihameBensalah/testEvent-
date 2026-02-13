@@ -19,7 +19,7 @@ public class EventService {
 
     public EventService(EventRepository eventRepository,
                         UserRepository userRepository,
-                        CurrentUserService currentUserService,   // ✅ même type
+                        CurrentUserService currentUserService,
                         LogService logService) {
         this.eventRepository = eventRepository;
         this.userRepository = userRepository;
